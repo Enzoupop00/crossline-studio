@@ -21,4 +21,3 @@ body[data-theme="clair"] :is(.post-card,.creator-card):hover{box-shadow:0 10px 2
 .rail{border-right:1px solid var(--line)}
 .nav-item{border-radius:10px}
 .pop,.modal,.palette,.toast{border-radius:14px}
-body[data-theme="sombre"] .bg-img:not(.has)+.bg-veil{background:#000000b8}

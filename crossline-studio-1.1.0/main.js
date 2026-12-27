@@ -57,8 +57,22 @@ function checkUpdates(manual = false) {
   manualCheck = manual;
   autoUpdater.checkForUpdates().catch(() => {}); // l'erreur est traitée par l'événement « error »
 }
+async function askRestart() {
+  const { response } = await require("electron").dialog.showMessageBox({ type: "info", title: "Crossline Studio", message: `La version ${updateReady} est prête.`, detail: "Redémarre l'application pour l'installer. Sinon, elle s'installera quand tu la quitteras.", buttons: ["Redémarrer maintenant", "Plus tard"], defaultId: 0, cancelId: 1, noLink: true });
+  if (response === 0) install();
+}
+/* Croix de la fenêtre : on demande, et « Quitter » ferme tout */
+let asking = false;
+async function askClose() {
+  if (asking) return;
+  asking = true;
+  const { response } = await require("electron").dialog.showMessageBox(win, { type: "question", title: "Crossline Studio", message: "Fermer Crossline Studio ?", detail: "« Quitter » ferme complètement l'application. « Réduire » la garde près de l'horloge pour recevoir les messages et les appels.", buttons: ["Quitter", "Réduire", "Annuler"], defaultId: 0, cancelId: 2, noLink: true });
+  asking = false;
+  if (response === 0) { quitting = true; app.quit(); }
+  else if (response === 1) win.hide();
+}
 function setupUpdates() {
-  autoUpdater.on("update-downloaded", u => { updateReady = u.version; win.webContents.send("update-ready", u.version); buildTray(); });
+  autoUpdater.on("update-downloaded", u => { updateReady = u.version; buildTray(); askRestart(); });
   autoUpdater.on("update-not-available", () => { if (manualCheck) info("Tu as déjà la dernière version (" + app.getVersion() + ")."); manualCheck = false; });
   autoUpdater.on("error", err => { console.warn("Mise à jour :", err.message); if (manualCheck) info("Impossible de vérifier les mises à jour. Vérifie ta connexion, puis réessaie."); manualCheck = false; });
   checkUpdates();
@@ -113,7 +127,7 @@ async function start() {
     e.preventDefault();
   });
   win.on("focus", () => win.flashFrame(false));
-  win.on("close", e => { saveState(); if (!quitting) { e.preventDefault(); win.hide(); } });
+  win.on("close", e => { saveState(); if (!quitting) { e.preventDefault(); askClose(); } });
   win.webContents.session.setPermissionRequestHandler((wc, permission, cb) => cb(wc.getURL().startsWith(ORIGIN) && ["media", "notifications", "clipboard-sanitized-write", "fullscreen"].includes(permission)));
   await win.loadURL(ORIGIN + "/");
   tray = new Tray(nativeImage.createFromPath(ICON));

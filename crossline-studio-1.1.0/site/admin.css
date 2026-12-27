@@ -1,0 +1,13 @@
+.adm{display:flex;flex-direction:column;gap:14px}
+.adm-tabs,.adm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adm-bar input[type=search]{flex:1;min-width:200px;width:auto}.adm-bar select{width:auto}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.adm-chart{display:flex;align-items:flex-end;gap:6px;height:130px}
+.adm-chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:11px;color:var(--dim)}
+.adm-chart i{display:block;width:100%;min-height:2px;border-radius:5px 5px 0 0;background:var(--accent);height:calc(var(--h)*80%)}
+.adm-list{display:flex;flex-direction:column;max-height:460px;overflow:auto}
+.adm-row{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.adm-row>.adm-main{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.adm-row small{color:var(--dim)}
+.adm-row input[type=checkbox]{width:17px;height:17px;flex:none}
+@media (max-width:760px){.adm-row{flex-wrap:wrap}}
