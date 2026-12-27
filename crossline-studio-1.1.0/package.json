@@ -1,7 +1,7 @@
 {
   "name": "crossline-studio",
   "productName": "Crossline Studio",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Crossline Studio pour Windows",
   "author": "Crossline Studio",
   "main": "main.js",
