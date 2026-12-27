@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000" id="meta-theme">
+  <meta name="description" content="Crossline Studio : la marketplace des créateurs Roblox. Builders, scripters, UI, VFX, animateurs.">
+  <title>Crossline Studio</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="fond.webp">
+  <link rel="preconnect" href="https://qjchjkjwdhaqfuxawxhs.supabase.co">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="future.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body data-theme="sombre" data-route="home">
+
+<!-- Icônes (sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-hangup" viewBox="0 0 24 24"><path d="M2.5 14.5c5-5.3 14-5.3 19 0l-2.6 2.6-3.4-1.6v-2.700c-2.3-.8-4.700-.8-7 0v2.7l-3.4 1.6z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M9 9v2a3 3 0 0 0 5 2.2M15 10V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11 5.7M19 11a7 7 0 0 1-.6 2.8M12 18v3M4 4l16 16"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 14V8M9 10.5 12 8l3 2.5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 3h10v10H3z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h7M16 6h5M3 12h2M11 12h10M3 18h9M18 18h3"/><circle cx="13" cy="6" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="15" cy="18" r="2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m3 17 5-5 4 4 3-3 6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c3 0 4.5 1.8 4.5 4.5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12h14v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM12 8v13"/><path d="M12 8C9 8 7 6.5 7.5 5S10 3.5 12 8c2-4.5 3.5-4 4.5-3S15 8 12 8z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.2 7l15.6 10M4.2 17 19.8 7"/><path d="M9.5 4 12 6l2.5-2M9.5 20 12 18l2.5 2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  </defs>
+</svg>
+
+<div class="cl-intro" aria-hidden="true"><img src="logo.png" alt=""></div>
+<script src="intro.js"></script>
+
+<!-- Fonds -->
+<div class="bg" aria-hidden="true"><div class="bg-img" id="site-bg"></div><div class="bg-veil"></div></div>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- ======================= CONNEXION ======================= -->
+<section class="auth" id="auth" hidden>
+  <a class="cl-discord cl-corner" href="https://discord.gg/XkRERYBX6f" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre le Discord"><img src="discord.svg" alt="" width="20" height="20"><span>Discord</span></a>
+  <div class="auth-box">
+    <div class="brand"><img class="brand-mark" src="logo.png" alt="Crossline Studio"><span class="brand-text">Crossline Studio</span></div>
+    <h1>Les créateurs Roblox, au même endroit.</h1>
+    <p class="muted">Publie ce que tu sais faire, discute, appelle et travaille en équipe.</p>
+    <button class="btn btn-discord" id="discord-btn" type="button">Continuer avec Discord</button>
+    <button class="btn btn-soft btn-google" id="google-btn" type="button"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.8 0-5.2-1.9-6-4.5H2.4v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M6 14.2a6.6 6.6 0 0 1 0-4.4V7H2.4a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.4 7L6 9.8c.8-2.6 3.2-4.4 6-4.4z"/></svg> Continuer avec Google</button>
+      <button class="btn btn-soft" id="demo-btn" type="button" hidden>Essayer en mode démo</button>
+    <label class="check-line"><span class="switch"><input id="auth-stay" type="checkbox" checked><span class="track"></span></span> Rester connecté sur cet appareil</label>
+    <p class="form-message" id="auth-msg" role="alert"></p>
+    <p class="fine" id="auth-hint" hidden></p>
+  </div>
+</section>
+
+<!-- ======================= APPLICATION ======================= -->
+<div class="app" id="app" hidden>
+
+  <aside class="rail" aria-label="Navigation principale">
+    <a class="brand" href="#/" data-go="">
+      <img class="brand-mark" src="logo.png" alt="Crossline Studio">
+      <span class="brand-text">Crossline Studio</span>
+    </a>
+    <nav class="rail-nav" id="rail-nav">
+      <i class="nav-indicator" id="nav-indicator"></i>
+      <button class="nav-item" data-go="" data-nav="home"><svg class="i"><use href="#i-home"/></svg><span>Accueil</span></button>
+      <button class="nav-item" data-go="publish" data-nav="publish"><svg class="i"><use href="#i-plus"/></svg><span>Publier</span></button>
+      <button class="nav-item" data-go="mine" data-nav="mine"><svg class="i"><use href="#i-grid"/></svg><span>Mes annonces</span></button>
+      <button class="nav-item" data-go="messages" data-nav="messages"><svg class="i"><use href="#i-chat"/></svg><span>Messages</span><em class="count hidden" id="badge-messages">0</em></button>
+      <button class="nav-item" data-go="collabs" data-nav="collabs"><svg class="i"><use href="#i-users"/></svg><span>Collaborateurs</span><em class="count hidden" id="badge-collabs">0</em></button>
+      <button class="nav-item" data-go="settings" data-nav="settings"><svg class="i"><use href="#i-sliders"/></svg><span>Paramètres</span></button>
+      <button class="nav-item hidden" id="nav-admin" data-go="admin" data-nav="admin"><svg class="i"><use href="#i-shield"/></svg><span>Admin</span><em class="count hidden" id="badge-admin">0</em></button>
+    </nav>
+    <div class="rail-foot">
+      <button class="rail-user" id="rail-user" data-go="profile" type="button">
+        <span class="av" id="rail-av">?</span>
+        <span class="rail-user-text"><strong id="rail-name">—</strong><small id="rail-sub">Mon profil</small></span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand brand-mobile" href="#/" data-go=""><img class="brand-mark" src="logo.png" alt="Crossline Studio"></a>
+      <h2 class="page-title" id="page-title">Accueil</h2>
+      <button class="search-trigger" id="open-palette" type="button" aria-label="Ouvrir la recherche rapide">
+        <svg class="i"><use href="#i-search"/></svg><span>Rechercher, aller à…</span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="top-right">
+        <a class="cl-discord" href="https://discord.gg/XkRERYBX6f" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre le Discord"><img src="discord.svg" alt="" width="20" height="20"><span>Discord</span></a>
+        <span class="live-pill" id="live-pill" title="Connexion en direct"><i></i><span>En direct</span></span>
+        <div class="pop-wrap">
+          <button class="icon-btn" id="bell-btn" type="button" aria-label="Activité récente"><svg class="i"><use href="#i-bell"/></svg><em class="count hidden" id="bell-count">0</em></button>
+          <div class="pop pop-activity" id="activity-pop" hidden>
+            <div class="pop-head"><strong>Activité</strong><button class="link-btn" id="activity-clear" type="button">Tout effacer</button></div>
+            <div class="activity-list" id="activity-list"></div>
+          </div>
+        </div>
+        <div class="pop-wrap">
+          <button class="avatar-btn" id="avatar-btn" type="button" aria-label="Mon compte"><span class="av" id="top-av">?</span></button>
+          <div class="pop pop-menu" id="avatar-pop" hidden>
+            <button class="menu-item" data-go="profile"><svg class="i"><use href="#i-user"/></svg> Mon profil</button>
+            <button class="menu-item" data-go="settings"><svg class="i"><use href="#i-sliders"/></svg> Paramètres</button>
+            <button class="menu-item" data-act="toggle-snow"><svg class="i"><use href="#i-snow"/></svg> Neige on/off</button>
+            <button class="menu-item hidden" id="cl-mode" data-act="admin-mode" type="button">Activer le mode admin</button>
+            <hr>
+            <button class="menu-item danger" data-act="logout"><svg class="i"><use href="#i-logout"/></svg> Déconnexion</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ACCUEIL -->
+      <section class="view" id="view-home">
+        <div class="home-head">
+          <div>
+            <h1>Trouve quelqu’un pour ton jeu</h1>
+            <p class="muted"><span id="stat-posts">0</span> annonces, <span id="stat-creators">0</span> créateurs, dont <span id="stat-avail">0</span> disponibles.</p>
+          </div>
+          <button class="btn btn-primary" data-go="publish"><svg class="i"><use href="#i-plus"/></svg> Publier une annonce</button>
+        </div>
+
+        <div class="section-head" id="creators-head"><h2>Créateurs à la une</h2><span class="muted" id="creators-sub"></span></div>
+        <div class="creators-row" id="creators-row"></div>
+
+        <div class="section-head"><h2>Annonces</h2><span class="muted" id="results-count"></span></div>
+        <div class="toolbar">
+          <label class="search-field"><svg class="i"><use href="#i-search"/></svg><input id="search-input" type="search" placeholder="Titre, description, créateur, @roblox…" autocomplete="off" aria-label="Rechercher une annonce"></label>
+          <div class="seg" id="avail-seg" role="group" aria-label="Disponibilité">
+            <button class="on" data-avail="">Tous</button><button data-avail="available">Disponibles</button><button data-avail="busy">Occupés</button>
+          </div>
+          <select id="sort-select" aria-label="Trier"><option value="recent">Plus récentes</option><option value="rated">Mieux notés</option><option value="available">Disponibles d'abord</option></select>
+          <button class="chip chip-fav" id="fav-toggle" type="button" aria-pressed="false"><svg class="i"><use href="#i-heart"/></svg> Favoris <em id="fav-count">0</em></button>
+        </div>
+        <div class="chips" id="category-chips" role="group" aria-label="Métiers"></div>
+        <div class="cards-grid" id="posts-grid"></div>
+        <div id="load-sentinel" aria-hidden="true"></div>
+      </section>
+
+      <!-- PUBLIER -->
+      <section class="view" id="view-publish">
+        <div class="publish-grid">
+          <form class="card form-card" id="post-form" novalidate>
+            <div class="form-head"><h1>Nouvelle annonce</h1><span class="pill hidden" id="draft-pill">Brouillon restauré</span></div>
+            <label class="field"><span>Titre</span><input id="post-title" maxlength="90" required placeholder="Ex. UI Maker pro, style stud" autocomplete="off"><small class="counter" id="post-title-n">0/90</small></label>
+            <div class="field"><span>Métier principal</span><div class="chips chips-select" id="post-category-chips" role="radiogroup" aria-label="Métier principal"></div></div>
+            <label class="field"><span>Description</span><textarea id="post-description" rows="6" maxlength="2000" required placeholder="Ce que tu sais faire, ton style, tes délais, tes tarifs…"></textarea><small class="counter" id="post-desc-n">0/2000</small></label>
+            <div class="field"><span>Image de présentation <i class="opt">facultatif</i></span>
+              <label class="dropzone" id="post-drop" tabindex="0">
+                <input id="post-image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                <div class="drop-empty"><svg class="i"><use href="#i-upload"/></svg><strong>Glisse une image ici</strong><small>ou clique pour choisir · PNG, JPG, WebP · compressée automatiquement</small></div>
+                <img class="drop-img hidden" id="post-drop-img" alt="">
+                <button class="drop-remove hidden" id="post-drop-remove" type="button" aria-label="Retirer l'image"><svg class="i"><use href="#i-x"/></svg></button>
+              </label>
+            </div>
+            <div class="form-foot">
+              <label class="check-line"><span class="switch"><input id="post-busy" type="checkbox"><span class="track"></span></span> Je suis occupé en ce moment</label>
+              <button class="btn btn-primary btn-lg" type="submit" id="post-submit">Publier l'annonce</button>
+            </div>
+            <p class="form-message" id="post-message" role="alert"></p>
+          </form>
+          <aside class="preview-col">
+            <div class="preview-label">Aperçu</div>
+            <div id="post-preview"></div>
+            <p class="fine">C'est exactement ce que les autres verront. Ton annonce apparaît chez tout le monde dès que tu publies.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- MES ANNONCES -->
+      <section class="view" id="view-mine">
+        <div class="page-head"><div><h1>Mes annonces</h1><p class="muted">Change ton statut, modifie ou supprime tes publications.</p></div><button class="btn btn-primary" data-go="publish"><svg class="i"><use href="#i-plus"/></svg> Nouvelle annonce</button></div>
+        <div class="stat-row" id="mine-stats"></div>
+        <div class="cards-grid" id="mine-grid"></div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="view" id="view-messages">
+        <div class="chat-layout card" id="chat-layout">
+          <aside class="conv-side">
+            <div class="conv-head"><div><h1>Messages</h1><span class="muted" id="conv-total"></span></div><button class="btn btn-soft small" id="new-group" type="button"><svg class="i"><use href="#i-users"/></svg> Groupe</button></div>
+            <label class="search-field slim"><svg class="i"><use href="#i-search"/></svg><input id="conv-search" type="search" placeholder="Chercher une conversation" autocomplete="off" aria-label="Chercher une conversation"></label>
+            <div class="conv-list" id="conv-list"></div>
+          </aside>
+          <section class="chat-main">
+            <div class="chat-empty" id="chat-empty">
+              <strong>Choisis une conversation</strong>
+              <span class="muted">Ou clique sur « Message » sur une annonce pour en démarrer une.</span>
+            </div>
+            <div class="chat-active hidden" id="chat-active">
+              <div class="chat-head">
+                <button class="icon-btn only-mobile" id="chat-back" type="button" aria-label="Retour"><svg class="i"><use href="#i-back"/></svg></button>
+                <button class="chat-peer" id="chat-peer" type="button">
+                  <span class="av av-lg" id="chat-av">?</span>
+                  <span class="peer-text"><strong id="chat-name">—</strong><small id="chat-status">Conversation privée</small></span>
+                </button>
+                <div class="chat-tools">
+                  <button class="btn btn-soft small" id="call-btn" type="button"><svg class="i"><use href="#i-phone"/></svg> <span>Appeler</span></button>
+                  <button class="btn btn-soft small" id="rate-btn" type="button" title="Demander à cette personne de te noter"><svg class="i"><use href="#i-star"/></svg> <span>Demander un avis</span></button>
+                </div>
+              </div>
+              <div class="chat-stage" id="chat-stage">
+                <div class="chat-bg" id="chat-bg"></div>
+                <div class="chat-scroll" id="chat-scroll"><div class="chat-flow" id="chat-flow"></div></div>
+                <div class="typing-row hidden" id="typing-row"><span class="dots"><i></i><i></i><i></i></span><span id="typing-text">écrit…</span></div>
+                <button class="scroll-fab hidden" id="scroll-fab" type="button" aria-label="Aller en bas"><svg class="i"><use href="#i-down"/></svg><em class="count hidden" id="fab-count">0</em></button>
+              </div>
+              <div id="jobs" role="status" hidden></div>
+              <form class="composer" id="composer" autocomplete="off">
+                <button type="button" class="icon-btn" id="att-file" aria-label="Envoyer des images ou des fichiers" title="Images et fichiers"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8"/></svg></button>
+                <button type="button" class="icon-btn" id="att-folder" aria-label="Envoyer un dossier" title="Dossier"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h6l2 3h10v10H3z"/></svg></button>
+                <input type="file" id="pick-file" multiple hidden><input type="file" id="pick-folder" webkitdirectory hidden>
+                <div class="composer-box">
+                  <textarea id="msg-input" rows="1" maxlength="2000" placeholder="Écris un message…" aria-label="Message"></textarea>
+                  <small class="counter" id="msg-count"></small>
+                </div>
+                <button class="send-btn mic-btn" id="mic-btn" type="button" aria-label="Enregistrer un message vocal"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <div class="rec-bar"><button type="button" class="btn btn-ghost small" id="rec-cancel">Annuler</button><span class="rec-dot"></span><span id="rec-time">0:00</span><button type="button" class="btn btn-primary small" id="rec-send">Envoyer le vocal</button></div>
+                <button class="send-btn" id="send-btn" type="submit" aria-label="Envoyer" disabled><svg class="i"><use href="#i-send"/></svg></button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- COLLABORATEURS -->
+      <section class="view" id="view-collabs">
+        <div class="page-head"><div><h1>Collaborateurs</h1><p class="muted">Les personnes avec qui tu travailles : message, appel et groupes en un clic.</p></div></div>
+        <label class="search-field"><svg class="i"><use href="#i-search"/></svg><input id="collab-search" type="search" placeholder="Chercher quelqu'un par pseudo" autocomplete="off" aria-label="Chercher quelqu'un"></label>
+        <div id="collab-results"></div>
+        <div id="collab-lists"></div>
+      </section>
+
+      <!-- PROFIL -->
+      <section class="view" id="view-profile">
+        <div class="profile card" id="profile-card"></div>
+        <div class="tabs" id="profile-tabs" role="tablist">
+          <button class="tab on" data-ptab="posts" role="tab">Annonces <em id="ptab-posts-n">0</em></button>
+          <button class="tab" data-ptab="reviews" role="tab">Avis <em id="ptab-reviews-n">0</em></button>
+        </div>
+        <div class="cards-grid" id="profile-posts"></div>
+        <div class="reviews hidden" id="profile-reviews"></div>
+      </section>
+
+      <!-- PARAMÈTRES -->
+      <section class="view" id="view-settings">
+        <div class="settings">
+          <nav class="settings-nav" id="settings-nav" aria-label="Sections des paramètres">
+            <button class="on" data-sec="profil"><svg class="i"><use href="#i-user"/></svg><span>Profil</span></button>
+            <button data-sec="apparence"><svg class="i"><use href="#i-palette"/></svg><span>Apparence</span></button>
+            <button data-sec="messagerie"><svg class="i"><use href="#i-chat"/></svg><span>Messagerie</span></button>
+            <button data-sec="confidentialite"><svg class="i"><use href="#i-lock"/></svg><span>Confidentialité</span></button>
+            <button data-sec="compte"><svg class="i"><use href="#i-shield"/></svg><span>Compte</span></button>
+          </nav>
+          <div class="settings-body">
+            <div class="schema-warn hidden" id="schema-warn"><strong>Base de données pas à jour.</strong> Ré-exécute <code>supabase.sql</code> dans Supabase pour activer la bio, la synchro des réglages et les corrections de sécurité.</div>
+
+            <!-- Profil -->
+            <section class="set-sec on" data-sec="profil">
+              <header><h1>Profil</h1><p class="muted">Ce que les autres voient sur tes annonces et dans le chat.</p></header>
+              <div class="card set-card">
+                <div class="media-edit">
+                  <label class="banner-pick" id="banner-pick" title="Changer la bannière">
+                    <input type="file" id="banner-file" accept="image/png,image/jpeg,image/webp" hidden>
+                    <span class="banner-img" id="banner-prev"></span>
+                    <span class="media-hint"><svg class="i"><use href="#i-image"/></svg> Changer la bannière</span>
+                  </label>
+                  <label class="avatar-pick" id="avatar-pick" title="Changer la photo">
+                    <input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp" hidden>
+                    <span class="av av-xl" id="avatar-prev">?</span>
+                    <span class="media-hint small"><svg class="i"><use href="#i-image"/></svg></span>
+                  </label>
+                </div>
+                <form id="profile-form" class="set-form" novalidate>
+                  <div class="two">
+                    <label class="field"><span>Pseudo affiché</span><input id="display-name" maxlength="32" required autocomplete="off"></label>
+                    <label class="field"><span>Pseudo Roblox</span><input id="roblox-name" maxlength="32" required autocomplete="off"></label>
+                  </div>
+                  <label class="field"><span>Bio <i class="opt">facultatif</i></span><textarea id="bio" rows="3" maxlength="280" placeholder="Une ou deux phrases pour te présenter."></textarea><small class="counter" id="bio-n">0/280</small></label>
+                  <div class="field"><span>Tes métiers</span><div class="chips chips-multi" id="skills-chips"></div></div>
+                  <div class="set-actions"><button class="btn btn-primary" type="submit" id="profile-save">Enregistrer le profil</button><span class="dirty hidden" id="profile-dirty">Modifications non enregistrées</span></div>
+                  <p class="form-message" id="profile-message" role="alert"></p>
+                </form>
+              </div>
+            </section>
+
+            <!-- Apparence -->
+            <section class="set-sec" data-sec="apparence">
+              <header><h1>Apparence</h1><p class="muted">Tout s'applique tout de suite et se synchronise entre tes appareils.</p></header>
+              <div class="card set-card">
+                <h3>Thème</h3>
+                <div class="theme-grid" id="theme-grid"></div>
+              </div>
+              <div class="card set-card">
+                <h3>Neige</h3>
+                <div class="set-row"><div><strong>Activer la neige</strong><small>Flocons animés en arrière-plan</small></div><label class="switch"><input type="checkbox" id="set-snow"><span class="track"></span></label></div>
+                <div class="set-row"><div><strong>Densité de neige</strong><small id="snow-density-val"></small></div><input class="range" type="range" id="set-snow-density" min="10" max="200" step="5"></div>
+                              </div>
+              <div class="card set-card">
+                <h3>Fond du site</h3>
+                <div class="bg-picker">
+                  <div class="bg-thumb" id="site-bg-thumb"><span>Aucune image</span></div>
+                  <div class="bg-fields">
+                    <input id="site-bg-url" type="url" placeholder="Colle l'adresse d'une image (https://…)" aria-label="URL du fond du site">
+                    <div class="inline-actions">
+                      <label class="btn btn-soft small"><input type="file" id="site-bg-file" accept="image/png,image/jpeg,image/webp" hidden><svg class="i"><use href="#i-upload"/></svg> Importer</label>
+                      <button class="btn btn-ghost small" type="button" id="site-bg-clear">Retirer</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="set-row"><div><strong>Flou</strong><small id="site-blur-val"></small></div><input class="range" type="range" id="set-site-blur" min="0" max="40" step="1"></div>
+                <div class="set-row"><div><strong>Assombrissement</strong><small id="veil-val"></small></div><input class="range" type="range" id="set-veil" min="0" max="90" step="1"></div>
+              </div>
+              <div class="card set-card">
+                <h3>Fond du chat</h3>
+                <div class="bg-picker">
+                  <div class="bg-thumb" id="chat-bg-thumb"><span>Aucune image</span></div>
+                  <div class="bg-fields">
+                    <input id="chat-bg-url" type="url" placeholder="Colle l'adresse d'une image (https://…)" aria-label="URL du fond du chat">
+                    <div class="inline-actions">
+                      <label class="btn btn-soft small"><input type="file" id="chat-bg-file" accept="image/png,image/jpeg,image/webp" hidden><svg class="i"><use href="#i-upload"/></svg> Importer</label>
+                      <button class="btn btn-ghost small" type="button" id="chat-bg-clear">Retirer</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="set-row"><div><strong>Flou</strong><small id="chat-blur-val"></small></div><input class="range" type="range" id="set-chat-blur" min="0" max="30" step="1"></div>
+              </div>
+              <div class="card set-card">
+                <h3>Confort</h3>
+                <div class="set-row"><div><strong>Réduire les animations</strong><small>Moins de mouvement, neige et confettis désactivés</small></div><label class="switch"><input type="checkbox" id="set-reduce"><span class="track"></span></label></div>
+                <div class="set-row"><div><strong>Mode compact</strong><small>Cartes et espaces plus serrés</small></div><label class="switch"><input type="checkbox" id="set-compact"><span class="track"></span></label></div>
+                <div class="set-actions"><button class="btn btn-ghost small" id="reset-appearance" type="button">Réinitialiser l'apparence</button></div>
+              </div>
+            </section>
+
+            <!-- Messagerie -->
+            <section class="set-sec" data-sec="messagerie">
+              <header><h1>Messagerie</h1><p class="muted">Sons, notifications et raccourcis.</p></header>
+              <div class="card set-card">
+                <div class="set-row"><div><strong>Sons</strong><small>Petit bip à chaque nouveau message</small></div><label class="switch"><input type="checkbox" id="set-sounds"><span class="track"></span></label></div>
+                <div class="set-row"><div><strong>Notifications du navigateur</strong><small id="notif-state">Prévient quand un message arrive onglet fermé ou en arrière-plan</small></div><label class="switch"><input type="checkbox" id="set-notif"><span class="track"></span></label></div>
+                <div class="set-row"><div><strong>Entrée envoie le message</strong><small>Désactivé : Ctrl + Entrée envoie, Entrée fait un retour à la ligne</small></div><label class="switch"><input type="checkbox" id="set-enter"><span class="track"></span></label></div>
+              </div>
+            </section>
+
+            <!-- Confidentialité -->
+            <section class="set-sec" data-sec="confidentialite">
+              <header><h1>Confidentialité</h1><p class="muted">Ce que les autres peuvent voir de toi.</p></header>
+              <div class="card set-card">
+                <div class="set-row"><div><strong>Afficher mon statut « en ligne »</strong><small>Le point vert à côté de ton avatar et le « écrit… » dans le chat</small></div><label class="switch"><input type="checkbox" id="set-online"><span class="track"></span></label></div>
+                <div class="set-row"><div><strong>Rester connecté</strong><small>Sinon la session s'arrête quand tu fermes l'onglet</small></div><label class="switch"><input type="checkbox" id="set-stay"><span class="track"></span></label></div>
+              </div>
+            </section>
+
+            <!-- Compte -->
+            <section class="set-sec" data-sec="compte">
+              <header><h1>Compte</h1><p class="muted">Connexion Google et identifiant.</p></header>
+              <div class="card set-card">
+                <div class="set-row"><div><strong>Adresse e-mail</strong><small id="acct-email">—</small></div></div>
+                <div class="set-row"><div><strong>Identifiant (UUID)</strong><small class="mono" id="acct-id">—</small></div><button class="btn btn-soft small" id="copy-id" type="button"><svg class="i"><use href="#i-copy"/></svg> Copier</button></div>
+                <div class="set-row"><div><strong>Rôle</strong><small id="acct-role">Membre</small></div></div>
+                <div class="set-actions"><button class="btn btn-danger" data-act="logout" type="button"><svg class="i"><use href="#i-logout"/></svg> Se déconnecter</button></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN -->
+      <section class="view" id="view-admin">
+        <div class="page-head"><div><h1>Modération</h1><p class="muted">Les messages signalés arrivent ici en direct.</p></div></div>
+        <div class="stat-row" id="admin-stats"></div>
+        <div class="tabs" id="admin-tabs"><button class="tab on" data-rtab="open">Ouverts</button><button class="tab" data-rtab="all">Tous</button></div>
+        <div class="reports" id="reports-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="Navigation mobile">
+    <button data-go="" data-nav="home"><svg class="i"><use href="#i-home"/></svg><span>Accueil</span></button>
+    <button data-go="mine" data-nav="mine"><svg class="i"><use href="#i-grid"/></svg><span>Annonces</span></button>
+    <button class="tab-fab" data-go="publish" data-nav="publish" aria-label="Publier"><svg class="i"><use href="#i-plus"/></svg></button>
+    <button data-go="messages" data-nav="messages"><svg class="i"><use href="#i-chat"/></svg><span>Messages</span><em class="count hidden" id="badge-messages-m">0</em></button>
+    <button data-go="collabs" data-nav="collabs"><svg class="i"><use href="#i-users"/></svg><span>Équipe</span><em class="count hidden" id="badge-collabs-m">0</em></button>
+    <button data-go="settings" data-nav="settings"><svg class="i"><use href="#i-sliders"/></svg><span>Réglages</span></button>
+  </nav>
+</div>
+
+<!-- ======================= MODALES ======================= -->
+<dialog class="modal" id="dlg-post" aria-label="Détail de l'annonce"><div class="modal-body" id="dlg-post-body"></div></dialog>
+
+<dialog class="modal modal-sm" id="dlg-edit" aria-label="Modifier l'annonce">
+  <form class="modal-body" id="edit-form" novalidate>
+    <button class="modal-x" type="button" data-close aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2>Modifier l'annonce</h2>
+    <label class="field"><span>Titre</span><input id="edit-title" maxlength="90" required></label>
+    <label class="field"><span>Métier</span><select id="edit-category"></select></label>
+    <label class="field"><span>Description</span><textarea id="edit-description" rows="5" maxlength="2000" required></textarea></label>
+    <div class="field"><span>Image</span>
+      <div class="edit-img">
+        <img id="edit-img" class="hidden" alt="">
+        <div class="inline-actions">
+          <label class="btn btn-soft small"><input type="file" id="edit-file" accept="image/png,image/jpeg,image/webp" hidden><svg class="i"><use href="#i-upload"/></svg> Remplacer</label>
+          <button class="btn btn-ghost small" type="button" id="edit-img-remove">Retirer</button>
+        </div>
+      </div>
+    </div>
+    <label class="check-line"><span class="switch"><input id="edit-busy" type="checkbox"><span class="track"></span></span> Je suis occupé</label>
+    <p class="form-message" id="edit-message" role="alert"></p>
+    <div class="modal-actions"><button class="btn btn-ghost" type="button" data-close>Annuler</button><button class="btn btn-primary" type="submit" id="edit-save">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-sm" id="dlg-report" aria-label="Signaler un message">
+  <form class="modal-body" id="report-form">
+    <button class="modal-x" type="button" data-close aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2>Signaler ce message</h2>
+    <blockquote class="quote" id="report-preview"></blockquote>
+    <label class="field"><span>Que s'est-il passé ?</span><textarea id="report-reason" rows="3" maxlength="500" required placeholder="Insulte, spam, arnaque, contenu inapproprié…"></textarea></label>
+    <div class="modal-actions"><button class="btn btn-ghost" type="button" data-close>Annuler</button><button class="btn btn-danger" type="submit"><svg class="i"><use href="#i-flag"/></svg> Envoyer aux admins</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-sm" id="dlg-rate" aria-label="Noter un créateur">
+  <form class="modal-body" id="rate-form">
+    <button class="modal-x" type="button" data-close aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2>Noter <span id="rate-name">ce créateur</span></h2>
+    <div class="stars-pick" id="stars-pick" role="radiogroup" aria-label="Note">
+      <button type="button" data-star="1" aria-label="1 étoile"><svg class="i"><use href="#i-star"/></svg></button>
+      <button type="button" data-star="2" aria-label="2 étoiles"><svg class="i"><use href="#i-star"/></svg></button>
+      <button type="button" data-star="3" aria-label="3 étoiles"><svg class="i"><use href="#i-star"/></svg></button>
+      <button type="button" data-star="4" aria-label="4 étoiles"><svg class="i"><use href="#i-star"/></svg></button>
+      <button type="button" data-star="5" aria-label="5 étoiles"><svg class="i"><use href="#i-star"/></svg></button>
+    </div>
+    <p class="star-label" id="star-label">Excellent</p>
+    <label class="field"><span>Commentaire <i class="opt">facultatif</i></span><textarea id="rate-comment" rows="3" maxlength="400" placeholder="Rapide, propre, à l'écoute…"></textarea></label>
+    <p class="form-message" id="rate-message" role="alert"></p>
+    <div class="modal-actions"><button class="btn btn-ghost" type="button" data-close>Annuler</button><button class="btn btn-primary" type="submit" id="rate-send">Envoyer mon avis</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-sm" id="dlg-confirm" aria-label="Confirmation">
+  <form class="modal-body" method="dialog" id="confirm-form">
+    <h2 id="confirm-title">Confirmer ?</h2>
+    <p class="muted" id="confirm-text"></p>
+    <div class="modal-actions"><button class="btn btn-ghost" type="button" id="confirm-no">Annuler</button><button class="btn btn-danger" type="submit" id="confirm-yes">Confirmer</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-sm" id="dlg-onboard" aria-label="Bienvenue">
+  <form class="modal-body" id="onboard-form" novalidate>
+    <h2>Bienvenue sur Crossline Studio</h2>
+    <p class="muted">Choisis ton pseudo, il sera visible sur tes annonces et dans le chat.</p>
+    <label class="field"><span>Pseudo affiché</span><input id="onboard-name" maxlength="32" required placeholder="Ex. FlayoDev" autocomplete="off"></label>
+    <label class="field"><span>Pseudo Roblox</span><input id="onboard-roblox" maxlength="32" required placeholder="Ex. FlayoRoblox" autocomplete="off"></label>
+    <div class="field"><span>Tes métiers <i class="opt">facultatif</i></span><div class="chips chips-multi" id="onboard-skills"></div></div>
+    <p class="form-message" id="onboard-message" role="alert"></p>
+    <div class="modal-actions"><button class="btn btn-primary full" type="submit">C'est parti</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal palette" id="dlg-palette" aria-label="Recherche rapide">
+  <div class="palette-box">
+    <label class="palette-input"><svg class="i"><use href="#i-search"/></svg><input id="palette-input" placeholder="Aller à une page, un créateur, une annonce, un thème…" autocomplete="off" aria-label="Recherche rapide"><kbd>Échap</kbd></label>
+    <div class="palette-list" id="palette-list" role="listbox"></div>
+  </div>
+</dialog>
+
+<dialog class="modal modal-sm" id="dlg-group" aria-label="Nouveau groupe">
+  <form class="modal-body" id="group-form" novalidate>
+    <button class="modal-x" type="button" data-close aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2>Nouveau groupe</h2>
+    <label class="field"><span>Nom du groupe</span><input id="group-name" maxlength="40" autocomplete="off" placeholder="Ex. Équipe du jeu de parkour"></label>
+    <div class="field"><span>Membres</span><div id="group-pick"></div></div>
+    <p class="form-message" id="group-message" role="alert"></p>
+    <div class="modal-actions"><button class="btn btn-ghost" type="button" data-close>Annuler</button><button class="btn btn-primary" type="submit">Créer le groupe</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-sm" id="dlg-group-info" aria-label="Réglages du groupe">
+  <form class="modal-body" id="group-info" novalidate>
+    <button class="modal-x" type="button" data-close aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2>Groupe</h2>
+    <label class="field"><span>Nom</span><input id="group-rename" maxlength="40" autocomplete="off"></label>
+    <div class="field"><span>Membres</span><div id="group-members" class="people"></div></div>
+    <div class="field"><span>Ajouter des personnes</span><div id="group-add"></div></div>
+    <div class="modal-actions spread"><button class="btn btn-danger" type="button" id="group-leave">Quitter le groupe</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<section id="call" hidden aria-label="Appel en cours">
+  <header class="call-head"><div><strong id="call-title"></strong><small id="call-status"></small></div><button type="button" class="btn btn-soft small" data-act="call-hide">Revenir au site</button></header>
+  <div id="call-grid"></div>
+  <div class="call-bar">
+    <button type="button" data-act="call-cam"><svg class="i"><use href="#i-cam"/></svg></button>
+    <button type="button" data-act="call-mic"><svg class="i"><use href="#i-mic"/></svg></button>
+    <button type="button" data-act="call-screen"><svg class="i"><use href="#i-screen"/></svg></button>
+    <button type="button" class="end" data-act="call-leave" aria-label="Raccrocher" title="Raccrocher"><svg class="i"><use href="#i-hangup"/></svg></button>
+  </div>
+</section>
+<button type="button" id="call-pill" data-act="call-show" hidden><svg class="i"><use href="#i-phone"/></svg> Appel en cours, revenir</button>
+<div id="incoming" role="alertdialog" aria-label="Appel entrant" hidden></div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<dialog id="lightbox"><img alt="Aperçu"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+<script src="chat.js"></script>
+<script src="voice.js"></script>
+<script src="files.js"></script>
+<script src="social.js"></script>
+<script src="community.js"></script>
+<script src="extras.js"></script>
+<script src="calls.js"></script>
+<script src="plus.js"></script>
+<script src="pro.js"></script>
+<script src="ui.js"></script>
+<script src="future.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

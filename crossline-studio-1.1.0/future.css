@@ -1,0 +1,27 @@
+/* Animations. Les couleurs de l'application (noir et argent) ne sont pas modifiées. */
+#y5-sky,#y5-glow,#y5-warp{position:fixed;pointer-events:none;display:none}
+body.y5k :is(#y5-sky,#y5-glow){display:block}
+#y5-sky{inset:0;width:100%;height:100%;z-index:0}
+#y5-glow{left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;z-index:1;background:radial-gradient(closest-side,color-mix(in srgb,var(--text) 9%,transparent),transparent);will-change:transform}
+#y5-warp{left:0;right:0;top:0;height:30vh;z-index:110;background:linear-gradient(transparent,color-mix(in srgb,var(--text) 16%,transparent) 85%,var(--text) 99%,transparent)}
+.y5-orb{display:none}
+body.y5k .y5-orb{display:block;position:absolute;right:7%;top:50%;width:220px;height:220px;margin-top:-110px;transform-style:preserve-3d;animation:y5-gyro 18s linear infinite;pointer-events:none}
+body.y5k .home-head>.y5-orb{max-width:none;padding:0}
+.y5-orb i{position:absolute;inset:0;border-radius:50%;border:2px solid #ffffffcc;box-shadow:0 0 18px #ffffff44}
+.y5-orb i:nth-child(2){inset:22px;border-color:#b9b9c2;animation:y5-x 7s linear infinite}
+.y5-orb i:nth-child(3){inset:44px;border-color:#8a8a94;animation:y5-y 5s linear infinite}
+.y5-orb i:nth-child(4){inset:80px;border:0;background:radial-gradient(circle at 35% 30%,#fff,#b9b9c2 35%,#2a2a30);animation:y5-beat 2.6s ease-in-out infinite}
+@keyframes y5-gyro{to{transform:rotateX(360deg) rotateY(360deg) rotateZ(360deg)}}
+@keyframes y5-x{to{transform:rotateX(360deg)}}
+@keyframes y5-y{to{transform:rotateY(360deg)}}
+@keyframes y5-beat{50%{transform:scale(1.16)}}
+@media (max-width:1100px){body.y5k .y5-orb{opacity:.25;right:-30px}}
+body.y5k :is(.post-card,.creator-card){transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,translate .4s var(--spring),box-shadow .35s,border-color .35s}
+body.y5k :is(.post-card,.creator-card):hover{translate:0 -8px}
+body.y5k :is(.post-card,.creator-card)::before{content:"";position:absolute;inset:0;z-index:5;padding:2px;border-radius:inherit;background:conic-gradient(from var(--a),transparent 40%,var(--text),transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+body.y5k :is(.post-card,.creator-card):hover::before{opacity:1;animation:orbit 2.5s linear infinite}
+body.y5k .nav-item svg{transition:transform .35s var(--spring)}
+body.y5k .nav-item:hover svg{transform:scale(1.25) rotate(-8deg)}
+.cl-idle #y5-sky,.cl-idle #y5-glow{display:none!important}
+body.reduce-motion :is(#y5-sky,#y5-glow,#y5-warp,.y5-orb){display:none!important}
+@media (prefers-reduced-motion:reduce){#y5-sky,#y5-glow,.y5-orb{display:none!important}}
