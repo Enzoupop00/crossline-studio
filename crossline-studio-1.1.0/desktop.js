@@ -47,9 +47,35 @@
   };
   clApp.onOpen(route => go(route));
 
+  /* Fenêtres maison (fermeture et mise à jour) */
+  const ask = (name, title, text, buttons, extra = "") => {
+    if (document.getElementById(name)) return null;
+    const d = document.createElement("dialog"); d.id = name; d.className = "cl-ask";
+    d.innerHTML = `<img src="icon.png" alt=""><h2></h2><p></p>${extra}<div class="cl-ask-row"></div>`;
+    d.querySelector("h2").textContent = title; d.querySelector("p").textContent = text;
+    return new Promise(done => {
+      for (const [value, label, cls] of buttons) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn " + cls; b.textContent = label;
+        b.onclick = () => d.close(value); d.querySelector(".cl-ask-row").append(b);
+      }
+      d.addEventListener("close", () => { const remember = !!d.querySelector("input")?.checked; d.remove(); done({ value: d.returnValue, remember }); });
+      document.body.append(d); d.showModal(); d.querySelector(".btn-primary").focus();
+    });
+  };
+  clApp.onAskClose(async () => {
+    clApp.closeShown();
+    const r = await ask("cl-ask-close", "Fermer Crossline Studio ?", "Réduire garde l'application près de l'horloge pour recevoir tes messages et tes appels.",
+      [["cancel", "Annuler", "btn-ghost"], ["hide", "Réduire", "btn-soft"], ["quit", "Quitter", "btn-primary"]], '<label class="cl-ask-check"><input type="checkbox"> Se souvenir de mon choix</label>');
+    if (r && (r.value === "quit" || r.value === "hide")) clApp.closeChoice(r.value, r.remember);
+  });
+
   /* Nouvelle version téléchargée : on propose de redémarrer, sans couper la personne */
   let announced = false;
-  const offer = v => { if (!v || announced) return; announced = true; toast(`Version ${v} prête`, { type: "ok", ttl: 30000, action: "Redémarrer", onAction: () => clApp.installUpdate() }); };
+  const offer = async v => {
+    if (!v || announced) return; announced = true;
+    const r = await ask("cl-ask-update", `La version ${v} est prête`, "Redémarre pour l'installer. Sinon, elle s'installera quand tu quitteras l'application.", [["later", "Plus tard", "btn-soft"], ["now", "Redémarrer", "btn-primary"]]);
+    if (r?.value === "now") clApp.installUpdate();
+  };
   clApp.onUpdate(offer);
   clApp.updateVersion().then(offer);
   addEventListener("offline", () => toast("Connexion internet perdue", { type: "err", ttl: 5000 }));

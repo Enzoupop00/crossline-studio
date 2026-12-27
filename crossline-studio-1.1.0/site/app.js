@@ -5,7 +5,7 @@
 /* ====================== CONFIG ====================== */
 const SUPABASE_URL = "https://qjchjkjwdhaqfuxawxhs.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqY2hqa2p3ZGhhcWZ1eGF3eGhzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MTcwMjIsImV4cCI6MjExMzI5MzAyMn0.CHu6DCSVMNt6pXUpAvk_3Vgvyvk23xfVQ52DS3B1g6g";
-const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+const SUPABASE_CDN = "vendor/supabase.js";
 const CONFIGURED = !SUPABASE_URL.includes("YOUR_PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
 // Sans clés Supabase (ou avec ?demo dans l'URL) le site tourne en mode démo, 100 % local, pour tester le design.
 const DEMO = !CONFIGURED || new URLSearchParams(location.search).has("demo");
@@ -116,8 +116,9 @@ function loadScript(src) {
   return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("Impossible de charger " + src)); document.head.append(s); });
 }
 const authStorage = {
-  getItem: k => { try { const [a, b] = prefs.stayLoggedIn ? [localStorage, sessionStorage] : [sessionStorage, localStorage]; return a.getItem(k) ?? b.getItem(k); } catch { return null; } },
-  setItem: (k, v) => { try { const [a, b] = prefs.stayLoggedIn ? [localStorage, sessionStorage] : [sessionStorage, localStorage]; a.setItem(k, v); b.removeItem(k); } catch { /* ignore */ } },
+  // Dans l'application Windows, la session est chiffrée par Windows avant d'être écrite sur le disque.
+  getItem: async k => { try { const [a, b] = prefs.stayLoggedIn ? [localStorage, sessionStorage] : [sessionStorage, localStorage]; const v = a.getItem(k) ?? b.getItem(k); return v?.startsWith("enc:") ? await window.clApp?.unseal(v) ?? null : v; } catch { return null; } },
+  setItem: async (k, v) => { try { v = await window.clApp?.seal(v) ?? v; const [a, b] = prefs.stayLoggedIn ? [localStorage, sessionStorage] : [sessionStorage, localStorage]; a.setItem(k, v); b.removeItem(k); } catch { /* ignore */ } },
   removeItem: k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch { /* ignore */ } },
 };
 async function loadBackend() {

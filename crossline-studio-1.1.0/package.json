@@ -1,12 +1,12 @@
 {
   "name": "crossline-studio",
   "productName": "Crossline Studio",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Crossline Studio pour Windows",
   "author": "Crossline Studio",
   "main": "main.js",
   "devDependencies": {
-    "electron": "33.4.11",
+    "electron": "45.8.2",
     "electron-builder": "25.1.8"
   },
   "build": {
@@ -42,6 +42,6 @@
     }
   },
   "dependencies": {
-    "electron-updater": "6.3.9"
+    "electron-updater": "6.8.11"
   }
 }
