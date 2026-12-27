@@ -2,13 +2,16 @@ name: Publier une version
 on:
   push:
     branches: [main]
-    paths: [package.json]
+    paths: [crossline-studio-1.1.0/package.json]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   windows:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: crossline-studio-1.1.0
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
