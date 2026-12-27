@@ -1,0 +1,11 @@
+.cl-app body{user-select:none}
+.cl-app input,.cl-app textarea,.cl-app .bubble,.cl-app .pc-body{user-select:text}
+.cl-app body::before{content:"";position:fixed;top:0;left:0;right:0;height:36px;background:#000;border-bottom:1px solid #ffffff1a;-webkit-app-region:drag;z-index:190}
+.cl-app #app,.cl-app #auth{box-sizing:border-box;padding-top:36px}
+.cl-app .cl-corner{top:48px}
+.cl-app ::-webkit-scrollbar{width:8px;height:8px}
+.cl-app ::-webkit-scrollbar-thumb{background:#ffffff2e;border-radius:8px}
+.cl-app .rail{background:linear-gradient(180deg,#101014f2,#050506f2);box-shadow:inset -1px 0 0 #ffffff14}
+.cl-app .post-card,.cl-app .creator-card{box-shadow:inset 0 1px 0 #ffffff14}
+.cl-app.cl-idle *,.cl-app.cl-idle *::before,.cl-app.cl-idle *::after{animation-play-state:paused!important}
+.cl-app.cl-idle #snow-canvas,.cl-app.cl-idle #cl-lines{display:none}
